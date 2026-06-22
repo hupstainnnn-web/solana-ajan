@@ -1,0 +1,21 @@
+from solders.keypair import Keypair
+import json
+
+# Yeni cüzdan oluştur
+keypair = Keypair()
+print("✅ Yeni Solana Cüzdan Oluşturuldu!")
+print("Public Key (Adres):", str(keypair.pubkey()))
+
+# Private key hex (solders için doğru yöntem)
+private_key_bytes = keypair.secret()
+private_key_hex = private_key_bytes.hex()
+print("Private Key (Hex - .env'e koy):", private_key_hex)
+
+# JSON olarak kaydet (güvenli sakla)
+with open("wallet.json", "w") as f:
+    json.dump({
+        "public_key": str(keypair.pubkey()),
+        "secret_key_hex": private_key_hex
+    }, f)
+
+print("wallet.json oluşturuldu. Private key'i .env'e kopyala ve wallet.json'u güvenli yerde sakla!")
